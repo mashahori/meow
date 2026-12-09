@@ -8,6 +8,9 @@ Base URL:
 /api
 ```
 
+Интерактивная документация OpenAPI (Swagger UI) доступна по адресу
+`/api-docs`, JSON-спецификация — по адресу `/api-docs.json`.
+
 Все запросы и ответы используют JSON, кроме ответов со статусом `204 No Content`.
 
 Даты передаются в формате `YYYY-MM-DD`.
@@ -412,7 +415,7 @@ Response `200 OK`:
 }
 ```
 
-Группы: `food`, `eating-out`, `rent`, `mortgage`, `utilities`, `communication`, `home`, `transport`, `health`, `clothing`, `beauty`, `children`, `pets`, `education`, `sport`, `entertainment`, `travel`, `gifts`, `loan`, `taxes`.
+Группы: `food`, `eating-out`, `rent`, `mortgage`, `utilities`, `communication`, `home`, `transport`, `health`, `clothing`, `beauty`, `children`, `pets`, `education`, `sport`, `entertainment`, `travel`, `gifts`, `loan`, `taxes`, `savings`, `subscriptions`, `hobbies`.
 
 ### Получить категории бюджета
 

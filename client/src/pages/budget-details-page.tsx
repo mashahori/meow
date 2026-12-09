@@ -125,7 +125,7 @@ export function BudgetDetailsPage() {
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                   {t('Budget details')}
                 </p>
-                <h1 className="mt-1 font-display text-3xl font-semibold tracking-[-0.04em] text-foreground">
+                <h1 className="mt-1 max-w-[220px] sm:max-w-none font-display text-3xl font-semibold tracking-[-0.04em] text-foreground">
                   {budget.name}
                 </h1>
                 <span
