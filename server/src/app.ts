@@ -6,12 +6,14 @@ import { NotFoundError } from "./errors/app-error";
 import { corsMiddleware } from "./middleware/cors";
 import { errorHandler } from "./middleware/error-handler";
 import { requestLogger } from "./middleware/request-logger";
+import { swaggerSpec } from "./config/swagger";
 import authRoutes from "./routes/auth.routes";
 import budgetRoutes from "./routes/budget.routes";
 import categoryGroupRoutes from "./routes/category-group.routes";
 import categoryRoutes from "./routes/category.routes";
 import expenseRoutes from "./routes/expense.routes";
 import statisticsRoutes from "./routes/statistics.routes";
+import swaggerUi from "swagger-ui-express";
 
 export const app: Application = express();
 
@@ -23,6 +25,11 @@ app.use(requestLogger);
 app.use(corsMiddleware);
 app.use(express.json());
 app.use(sessionMiddleware);
+
+app.get("/api-docs.json", (_req, res) => {
+  res.json(swaggerSpec);
+});
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/budgets", budgetRoutes);
