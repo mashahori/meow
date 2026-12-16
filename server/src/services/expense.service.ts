@@ -8,12 +8,24 @@ import {
   insertExpense,
   listExpenses,
   listExpensesByCategory,
+  listRecentExpenses,
   updateOwnedExpense,
 } from '../repositories/expense.repository';
-import { CreateExpensePayload, UpdateExpensePayload } from '../validators/expense.validator';
+import {
+  CreateExpensePayload,
+  ExpensePaginationQuery,
+  UpdateExpensePayload,
+} from '../validators/expense.validator';
 
 export function getExpenses(budgetId: string): Promise<ExpenseRow[]> {
   return listExpenses(budgetId);
+}
+
+export function getRecentExpenses(
+  userId: string,
+  pagination: ExpensePaginationQuery,
+): Promise<{ items: ExpenseRow[]; total: number }> {
+  return listRecentExpenses(userId, pagination.limit, pagination.offset);
 }
 
 export async function getCategoryExpenses(

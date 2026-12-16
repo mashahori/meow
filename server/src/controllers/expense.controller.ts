@@ -4,17 +4,37 @@ import {
   editExpense,
   getCategoryExpenses,
   getExpenses,
+  getRecentExpenses,
   removeExpense,
 } from '../services/expense.service';
 import {
   validateCreateExpensePayload,
   validateExpenseCategoryId,
   validateExpenseId,
+  validateExpensePaginationQuery,
   validateUpdateExpensePayload,
 } from '../validators/expense.validator';
 
 const userId = (req: Request) => req.session.userId as string;
 const param = (req: Request, name: string) => req.params[name] as string;
+
+export async function listRecent(req: Request, res: Response, next: NextFunction) {
+  try {
+    const pagination = validateExpensePaginationQuery(req.query);
+    const result = await getRecentExpenses(userId(req), pagination);
+    res.status(200).json({
+      items: result.items,
+      pagination: {
+        page: pagination.page,
+        limit: pagination.limit,
+        total: result.total,
+        totalPages: Math.ceil(result.total / pagination.limit),
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
 
 export async function listByBudget(req: Request, res: Response, next: NextFunction) {
   try {

@@ -32,6 +32,7 @@ const russianTranslations: Record<string, string> = {
   'Your new password must be at least 8 characters long.': 'Новый пароль должен содержать не менее 8 символов.',
   'If an account with that email exists, a password reset link has been sent.': 'Если аккаунт с такой почтой существует, ссылка для сброса пароля отправлена.',
   'Back to sign in': 'Вернуться ко входу',
+  'Back to top': 'Наверх',
   'New password': 'Новый пароль',
   'Confirm new password': 'Подтвердите новый пароль',
   'Please wait…': 'Подождите…',

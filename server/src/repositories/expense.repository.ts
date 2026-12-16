@@ -36,6 +36,31 @@ export async function listExpenses(budgetId: string): Promise<ExpenseRow[]> {
   return result.rows;
 }
 
+export async function listRecentExpenses(
+  userId: string,
+  limit: number,
+  offset: number,
+): Promise<{ items: ExpenseRow[]; total: number }> {
+  const [expenses, count] = await Promise.all([
+    pool.query<ExpenseRow>(
+      `${EXPENSE_SELECT}
+       JOIN budgets b ON b.id = e.budget_id
+       WHERE b.user_id = $1
+       ORDER BY e.spent_at DESC, e.created_at DESC, e.id DESC
+       LIMIT $2 OFFSET $3`,
+      [userId, limit, offset],
+    ),
+    pool.query<{ total: string }>(
+      `SELECT COUNT(*)::text AS total
+       FROM expenses e
+       JOIN budgets b ON b.id = e.budget_id
+       WHERE b.user_id = $1`,
+      [userId],
+    ),
+  ]);
+  return { items: expenses.rows, total: Number(count.rows[0].total) };
+}
+
 export async function listExpensesByCategory(
   categoryId: string,
   userId: string,
