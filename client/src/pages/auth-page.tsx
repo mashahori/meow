@@ -93,9 +93,6 @@ export function AuthPage({ mode }: AuthPageProps) {
               <h1 className="font-display text-4xl font-semibold tracking-[-0.04em] text-foreground">
                 {t(isLogin ? 'Sign in to your workspace' : 'Create your account')}
               </h1>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                {t(isLogin ? 'Enter your details to continue where you left off.' : 'Start building better ideas with your team today.')}
-              </p>
             </div>
 
             <form className="space-y-5" onSubmit={isLogin ? onLogin : onRegister} noValidate>

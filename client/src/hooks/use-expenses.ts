@@ -4,6 +4,7 @@ import {
   createExpense,
   deleteExpense,
   getCategoryExpenses,
+  getRecentExpenses,
   updateExpense,
   type CreateExpensePayload,
   type Expense,
@@ -20,6 +21,8 @@ export type SaveExpenseValues = {
   note: string;
 };
 
+export type CreateExpenseInput = CreateExpensePayload & { budgetId: string };
+
 export function useCategoryExpensesQuery(categoryId: string | undefined, enabled: boolean) {
   const { t } = useTranslation();
 
@@ -30,6 +33,30 @@ export function useCategoryExpensesQuery(categoryId: string | undefined, enabled
       return getCategoryExpenses(categoryId, signal);
     },
     enabled,
+  });
+}
+
+export function useRecentExpensesQuery(limit: number) {
+  return useQuery({
+    queryKey: ['recent-expenses', limit],
+    queryFn: ({ signal }) => getRecentExpenses(limit, signal),
+  });
+}
+
+export function useCreateExpenseMutation(options?: MutationOptions) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ budgetId, ...payload }: CreateExpenseInput) => createExpense(budgetId, payload),
+    onSuccess: async (saved) => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['category-expenses', saved.categoryId] }),
+        queryClient.invalidateQueries({ queryKey: ['budget', saved.budgetId] }),
+        queryClient.invalidateQueries({ queryKey: ['recent-expenses'] }),
+        queryClient.invalidateQueries({ queryKey: ['statistics'] }),
+      ]);
+      options?.onSuccess?.();
+    },
   });
 }
 
@@ -67,6 +94,7 @@ export function useSaveExpenseMutation(
           queryClient.invalidateQueries({ queryKey: ['category-expenses', id] }),
         ),
         queryClient.invalidateQueries({ queryKey: ['budget', budgetId] }),
+        queryClient.invalidateQueries({ queryKey: ['recent-expenses'] }),
         queryClient.invalidateQueries({ queryKey: ['statistics'] }),
       ]);
       options?.onSuccess?.();
@@ -87,6 +115,7 @@ export function useDeleteExpenseMutation(
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['category-expenses', categoryId] }),
         queryClient.invalidateQueries({ queryKey: ['budget', budgetId] }),
+        queryClient.invalidateQueries({ queryKey: ['recent-expenses'] }),
         queryClient.invalidateQueries({ queryKey: ['statistics'] }),
       ]);
       options?.onSuccess?.();
