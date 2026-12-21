@@ -1,11 +1,26 @@
 import { Router } from 'express';
-import { remove, update } from '../controllers/expense.controller';
+import { listRecent, remove, update } from '../controllers/expense.controller';
 import { requireAuth } from '../middleware/require-auth';
 
 const router = Router();
 
 /**
  * @openapi
+ * /api/expenses:
+ *   get:
+ *     tags: [Expenses]
+ *     summary: Получить последние расходы пользователя из всех бюджетов
+ *     parameters:
+ *       - in: query
+ *         name: page
+ *         schema: { type: integer, minimum: 1, default: 1 }
+ *       - in: query
+ *         name: limit
+ *         schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+ *     responses:
+ *       '200': { description: Расходы по убыванию даты с метаданными пагинации }
+ *       '400': { description: Некорректные параметры пагинации }
+ *       '401': { description: Требуется авторизация }
  * /api/expenses/{expenseId}:
  *   parameters:
  *     - in: path
@@ -42,6 +57,7 @@ const router = Router();
  */
 router.use(requireAuth);
 
+router.get('/', listRecent);
 router.patch('/:expenseId', update);
 router.delete('/:expenseId', remove);
 

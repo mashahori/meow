@@ -48,7 +48,7 @@ import { requireBudgetOwner } from "../middleware/require-budget-owner";
  *               startDate: { type: string, format: date }
  *               endDate: { type: string, format: date }
  *               initialAmount: { type: number, minimum: 1 }
- *               currency: { type: string, enum: [RUB, USD, EUR] }
+ *               currency: { type: string, enum: [RUB, USD, EUR, KZT] }
  *     responses:
  *       '201': { description: Бюджет создан }
  *       '400': { description: Некорректные данные }
@@ -105,7 +105,7 @@ import { requireBudgetOwner } from "../middleware/require-budget-owner";
  *               startDate: { type: string, format: date }
  *               endDate: { type: string, format: date }
  *               initialAmount: { type: number, minimum: 1 }
- *               currency: { type: string, enum: [RUB, USD, EUR] }
+ *               currency: { type: string, enum: [RUB, USD, EUR, KZT] }
  *     responses:
  *       '200': { description: Бюджет обновлён }
  *       '400': { description: Некорректные данные }

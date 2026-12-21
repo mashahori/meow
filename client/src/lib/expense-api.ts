@@ -34,6 +34,15 @@ function jsonRequest(method: 'POST' | 'PATCH', body: unknown): RequestInit {
   };
 }
 
+export function getRecentExpenses(limit: number, signal?: AbortSignal): Promise<Expense[]> {
+  return requestJson(
+    `/api/expenses?limit=${limit}`,
+    expensesResponseSchema,
+    'Unable to load recent expenses',
+    { signal },
+  ).then(({ items }) => items);
+}
+
 export function getCategoryExpenses(categoryId: string, signal?: AbortSignal): Promise<Expense[]> {
   return requestJson(
     `/api/categories/${categoryId}/expenses`,

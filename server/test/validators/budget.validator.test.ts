@@ -101,6 +101,12 @@ describe('budget validators', () => {
     ).toEqual({ initialAmount: 10_000, currency: 'USD' });
   });
 
+  it('accepts KZT as a budget currency', () => {
+    expect(
+      validateUpdateBudgetPayload({ initialAmount: 10_000, currency: 'KZT' }),
+    ).toEqual({ initialAmount: 10_000, currency: 'KZT' });
+  });
+
   it.each([
     { initialAmount: -1 },
     { initialAmount: 0 },

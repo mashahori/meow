@@ -40,6 +40,13 @@ const routes: RouteObject[] = [
         element: <ProtectedLayout />,
         children: [
           {
+            path: '/dashboard',
+            lazy: async () => {
+              const { DashboardPage } = await import('@/pages/dashboard-page');
+              return { Component: DashboardPage };
+            },
+          },
+          {
             path: '/budgets',
             lazy: async () => {
               const { BudgetsPage } = await import('@/pages/budgets-page');

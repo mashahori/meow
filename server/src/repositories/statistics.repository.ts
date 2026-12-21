@@ -4,7 +4,7 @@ export type MonthlyExpenseRow = {
   id: string;
   amount: string;
   spentAt: string;
-  currency: 'RUB' | 'USD' | 'EUR';
+  currency: 'RUB' | 'USD' | 'EUR' | 'KZT';
   categoryId: string;
   categoryName: string;
   groupSlug: string | null;

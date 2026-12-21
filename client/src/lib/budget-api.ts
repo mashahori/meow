@@ -8,7 +8,7 @@ const budgetSchema = z.object({
   endDate: z.string().date(),
   status: z.enum(['active', 'archived']),
   initialAmount: z.string(),
-  currency: z.enum(['RUB', 'USD', 'EUR']),
+  currency: z.enum(['RUB', 'USD', 'EUR', 'KZT']),
   plannedAmount: z.string(),
   spentAmount: z.string(),
   remainingAmount: z.string(),

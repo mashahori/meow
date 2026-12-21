@@ -54,9 +54,15 @@ export async function isBudgetOwnedByUser(budgetId: string, userId: string): Pro
   return result.rows.length > 0;
 }
 
+// Active budgets go first; the rest keep the newest-first order.
 export async function listBudgets(userId: string): Promise<BudgetRow[]> {
   const result = await pool.query(
-    `${BUDGET_SELECT} WHERE b.user_id = $1 ORDER BY b.start_date DESC, b.created_at DESC`,
+    `${BUDGET_SELECT}
+     WHERE b.user_id = $1
+     ORDER BY
+       EXISTS (SELECT 1 FROM active_budgets ab WHERE ab.budget_id = b.id AND ab.user_id = b.user_id) DESC,
+       b.start_date DESC,
+       b.created_at DESC`,
     [userId],
   );
   return result.rows;
@@ -101,6 +107,7 @@ export async function listBudgetCategories(budgetId: string): Promise<CategorySu
   return result.rows;
 }
 
+// The new budget is added to the user's active budgets in the same statement, so both succeed or fail together.
 export async function insertBudget(
   userId: string,
   data: {
@@ -112,9 +119,16 @@ export async function insertBudget(
   },
 ): Promise<string> {
   const result = await pool.query(
-    `INSERT INTO budgets
-       (user_id, name, start_date, end_date, initial_amount, currency)
-     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+    `WITH created AS (
+       INSERT INTO budgets
+         (user_id, name, start_date, end_date, initial_amount, currency)
+       VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, user_id
+     ),
+     activated AS (
+       INSERT INTO active_budgets (user_id, budget_id)
+       SELECT user_id, id FROM created
+     )
+     SELECT id FROM created`,
     [userId, data.name, data.startDate, data.endDate, data.initialAmount, data.currency],
   );
   return result.rows[0].id;

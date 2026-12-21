@@ -41,9 +41,30 @@ const updateSchema = z
 
 const expenseIdSchema = z.string().uuid('Invalid expense id');
 const categoryIdSchema = z.string().uuid('Invalid category id');
+const positiveIntegerQuerySchema = z
+  .string()
+  .regex(/^[1-9]\d*$/, 'Must be a positive integer')
+  .transform(Number)
+  .pipe(z.number().int().safe());
+
+const expensePaginationQuerySchema = z
+  .object({
+    page: positiveIntegerQuerySchema.default(1),
+    limit: positiveIntegerQuerySchema.pipe(z.number().max(100)).default(20),
+  })
+  .transform(({ page, limit }) => ({
+    page,
+    limit,
+    offset: (page - 1) * limit,
+  }))
+  .refine(({ offset }) => Number.isSafeInteger(offset), {
+    path: ['page'],
+    message: 'Page is too large',
+  });
 
 export type CreateExpensePayload = z.infer<typeof createSchema>;
 export type UpdateExpensePayload = z.infer<typeof updateSchema>;
+export type ExpensePaginationQuery = z.infer<typeof expensePaginationQuerySchema>;
 
 export function validateCreateExpensePayload(body: unknown): CreateExpensePayload {
   return createSchema.parse(body);
@@ -59,4 +80,8 @@ export function validateExpenseId(value: unknown): string {
 
 export function validateExpenseCategoryId(value: unknown): string {
   return categoryIdSchema.parse(value);
+}
+
+export function validateExpensePaginationQuery(query: unknown): ExpensePaginationQuery {
+  return expensePaginationQuerySchema.parse(query);
 }

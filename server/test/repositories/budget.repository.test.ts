@@ -5,6 +5,7 @@ import {
   clearActiveBudget,
   cloneBudget,
   deleteBudget,
+  insertBudget,
   isBudgetOwnedByUser,
   listBudgets,
   setActiveBudget,
@@ -183,6 +184,34 @@ describe("listBudgets", () => {
     const [sql] = query.mock.calls[0];
     expect(sql).toMatch(/EXISTS \(\s*SELECT 1 FROM active_budgets ab/);
     expect(sql).toMatch(/AS "isActive"/);
+  });
+
+  it("sorts active budgets before the rest", async () => {
+    query.mockResolvedValue({ rows: [] });
+
+    await listBudgets("user-1");
+
+    const [sql] = query.mock.calls[0];
+    expect(sql).toMatch(/ORDER BY\s+EXISTS \(SELECT 1 FROM active_budgets ab[^)]*\) DESC,\s+b\.start_date DESC/);
+  });
+});
+
+describe("insertBudget", () => {
+  beforeEach(() => {
+    query.mockReset();
+  });
+
+  it("inserts the budget and its active flag in one statement", async () => {
+    query.mockResolvedValue({ rows: [{ id: "budget-1" }] });
+
+    await expect(
+      insertBudget("user-1", { name: "June", startDate: "2026-06-01", endDate: "2026-06-30", initialAmount: 100, currency: "RUB" }),
+    ).resolves.toBe("budget-1");
+
+    const [sql, params] = query.mock.calls[0];
+    expect(sql).toMatch(/INSERT INTO budgets/);
+    expect(sql).toMatch(/INSERT INTO active_budgets \(user_id, budget_id\)\s+SELECT user_id, id FROM created/);
+    expect(params).toEqual(["user-1", "June", "2026-06-01", "2026-06-30", 100, "RUB"]);
   });
 });
 

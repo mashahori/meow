@@ -1,4 +1,4 @@
-import { Archive, ChartNoAxesColumn, Layers3, LogOut, WalletCards } from 'lucide-react';
+import { Archive, ChartNoAxesColumn, Layers3, LayoutDashboard, LogOut, WalletCards } from 'lucide-react';
 import { useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/use-auth';
@@ -18,7 +18,7 @@ import {
 } from './ui/sidebar';
 
 const navigation = [
-  // { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
+  { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
   { title: 'Budgets', url: '/budgets', icon: WalletCards },
   { title: 'Budget archive', url: '/archived-budgets', icon: Archive },
   { title: 'Statistics', url: '/statistics', icon: ChartNoAxesColumn },

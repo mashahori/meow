@@ -4,6 +4,7 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import type { BudgetCategory } from '../lib/budget-api';
 import type { Expense } from '../lib/expense-api';
+import { createExpenseFormSchema } from '../lib/expense-form-schema';
 import { useSaveExpenseMutation } from '../hooks/use-expenses';
 import { Button } from './ui/button';
 import { DatePickerField } from './date-picker-field';
@@ -12,20 +13,6 @@ import { Field } from './ui/field';
 import { Input } from './ui/input';
 import { Spinner } from './ui/spinner';
 import { useTranslation } from '../contexts/language-context';
-
-const amountPattern = /^(?:0|[1-9]\d{0,9})$/;
-
-function createExpenseFormSchema(t: (text: string) => string) {
-  return z.object({
-    categoryId: z.string().min(1),
-    amount: z
-      .string()
-      .regex(amountPattern, t('Enter a whole amount'))
-      .refine((value) => Number(value) > 0, t('Amount must be greater than zero')),
-    spentAt: z.string().date(),
-    note: z.string().trim().max(200, t('Maximum 200 characters')),
-  });
-}
 
 type ExpenseFormValues = z.infer<ReturnType<typeof createExpenseFormSchema>>;
 

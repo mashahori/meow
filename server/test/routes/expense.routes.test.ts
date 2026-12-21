@@ -8,6 +8,7 @@ import {
   findOwnedExpense,
   insertExpense,
   listExpenses,
+  listRecentExpenses,
   updateOwnedExpense,
 } from "../../src/repositories/expense.repository";
 import { setupTestServer, signIn, TEST_USER_ID, TestClient } from "./route-helpers";
@@ -96,6 +97,51 @@ describe("expense routes", () => {
       const response = await client.get(`/api/budgets/${BUDGET_ID}/expenses`);
 
       expect(response.status).toBe(404);
+    });
+  });
+
+  describe("GET /api/expenses", () => {
+    it("lists recent expenses across the user's budgets with pagination", async () => {
+      jest.mocked(listRecentExpenses).mockResolvedValue({
+        items: [expenseRow()],
+        total: 26,
+      });
+
+      const response = await client.get("/api/expenses?page=2&limit=5");
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual({
+        items: [expenseRow()],
+        pagination: { page: 2, limit: 5, total: 26, totalPages: 6 },
+      });
+      expect(listRecentExpenses).toHaveBeenCalledWith(TEST_USER_ID, 5, 5);
+    });
+
+    it("uses the default page and limit", async () => {
+      jest.mocked(listRecentExpenses).mockResolvedValue({ items: [], total: 0 });
+
+      const response = await client.get("/api/expenses");
+
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual({
+        items: [],
+        pagination: { page: 1, limit: 20, total: 0, totalPages: 0 },
+      });
+      expect(listRecentExpenses).toHaveBeenCalledWith(TEST_USER_ID, 20, 0);
+    });
+
+    it.each(["0", "-1", "1.5", "101"])("rejects invalid pagination values (%s)", async (limit) => {
+      const response = await client.get(`/api/expenses?limit=${limit}`);
+
+      expect(response.status).toBe(400);
+      expect(listRecentExpenses).not.toHaveBeenCalled();
+    });
+
+    it("requires authentication", async () => {
+      const response = await newClient().get("/api/expenses");
+
+      expect(response.status).toBe(401);
+      expect(listRecentExpenses).not.toHaveBeenCalled();
     });
   });
 

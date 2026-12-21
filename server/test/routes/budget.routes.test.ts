@@ -105,16 +105,15 @@ describe("budget routes", () => {
   });
 
   describe("POST /api/budgets", () => {
-    it("creates a budget without changing the active budgets", async () => {
+    it("creates a budget and returns it as active", async () => {
       jest.mocked(insertBudget).mockResolvedValue(BUDGET_ID);
-      jest.mocked(findBudget).mockResolvedValue(budgetRow());
+      jest.mocked(findBudget).mockResolvedValue(budgetRow({ isActive: true }));
 
       const response = await client.post("/api/budgets", validCreatePayload);
 
       expect(response.status).toBe(201);
-      expect(response.body).toEqual(budgetRow());
+      expect(response.body).toEqual(budgetRow({ isActive: true }));
       expect(insertBudget).toHaveBeenCalledWith(TEST_USER_ID, validCreatePayload);
-      expect(setActiveBudget).not.toHaveBeenCalled();
     });
 
     it("returns 400 when the end date is before the start date", async () => {
