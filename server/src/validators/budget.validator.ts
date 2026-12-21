@@ -23,7 +23,7 @@ const amountSchema = z
 
 const createAmountSchema = amountSchema.min(1, 'Amount must be greater than zero');
 
-const currencySchema = z.enum(['RUB', 'USD', 'EUR'], 'Unsupported currency');
+const currencySchema = z.enum(['RUB', 'USD', 'EUR', 'KZT'], 'Unsupported currency');
 
 const createSchema = z
   .object({

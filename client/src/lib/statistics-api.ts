@@ -5,7 +5,7 @@ const statisticsSchema = z.object({
   month: z.string(),
   currencies: z.array(
     z.object({
-      currency: z.enum(['RUB', 'USD', 'EUR']),
+      currency: z.enum(['RUB', 'USD', 'EUR', 'KZT']),
       summary: z.object({
         totalAmount: z.string(),
         expenseCount: z.number(),

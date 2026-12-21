@@ -29,9 +29,6 @@ export function DashboardPage() {
           <h1 className="mt-1 font-display text-3xl font-semibold tracking-[-0.04em] text-foreground">
             {t('Budgets')}
           </h1>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            {t('All your budgets in one place.')}
-          </p>
         </div>
         <CreateBudgetDialog />
       </div>

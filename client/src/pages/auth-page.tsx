@@ -62,7 +62,7 @@ export function AuthPage({ mode }: AuthPageProps) {
     setSubmitError(null)
     try {
       await signIn(credentials)
-      navigate('/budgets')
+      navigate('/dashboard')
     } catch (error) {
       setSubmitError(error instanceof Error ? t(error.message) : t('Unable to complete the request.'))
     }
@@ -78,7 +78,7 @@ export function AuthPage({ mode }: AuthPageProps) {
   })
 
   if (isLogin && isLoading) return <PageFallback />
-  if (isLogin && user) return <Navigate to="/budgets" replace />
+  if (isLogin && user) return <Navigate to="/dashboard" replace />
 
   return (
     <main className="flex min-h-svh items-center justify-center bg-background px-4 py-10 text-foreground sm:px-6">

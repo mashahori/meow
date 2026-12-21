@@ -25,7 +25,7 @@ function createBudgetFormSchema(t: (text: string) => string) {
         .int(t('Enter a whole amount'))
         .min(1, t('Amount must be greater than zero'))
         .max(9_999_999_999, t('Amount is too large')),
-      currency: z.enum(['RUB', 'USD', 'EUR']),
+      currency: z.enum(['RUB', 'USD', 'EUR', 'KZT']),
     })
     .refine((data) => data.endDate >= data.startDate, {
       message: t('End date must not be before start date'),
@@ -218,6 +218,7 @@ export function BudgetFormDialog({
                   <option value="RUB">RUB — {t('Ruble')}</option>
                   <option value="USD">USD — {t('US Dollar')}</option>
                   <option value="EUR">EUR — {t('Euro')}</option>
+                  <option value="KZT">KZT — {t('Kazakhstani tenge')}</option>
                 </select>
               </Field>
             </div>
