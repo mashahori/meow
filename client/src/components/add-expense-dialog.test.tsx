@@ -48,14 +48,12 @@ describe('AddExpenseDialog category select', () => {
     cleanup();
   });
 
-  it('disables the category select when the budget has no categories', () => {
+  it('disables the trigger when no budgets have categories', () => {
     mockUseQueries.mockReturnValue([{ data: { categories: [] } }]);
     mockBudgetDetailsQuery.mockReturnValue({ data: { categories: [] } });
     render(<AddExpenseDialog budgets={[budget]} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Add expense' }));
-
-    expect(screen.getByRole('combobox', { name: 'Category' })).toHaveProperty('disabled', true);
+    expect(screen.getByRole('button', { name: 'Add expense' })).toHaveProperty('disabled', true);
   });
 
   it('enables the category select when the budget has categories', () => {

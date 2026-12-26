@@ -53,7 +53,7 @@ export function AddExpenseDialog({ budgets }: AddExpenseDialogProps) {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)} disabled={budgets.length === 0}>
+      <Button onClick={() => setOpen(true)} disabled={budgetsWithCategories.length === 0}>
         <Plus />
         {t('Add expense')}
       </Button>
