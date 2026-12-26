@@ -1,12 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueries } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import { useTranslation } from '../contexts/language-context';
 import { useBudgetDetailsQuery } from '../hooks/use-budgets';
 import { useCreateExpenseMutation } from '../hooks/use-expenses';
-import type { Budget } from '../lib/budget-api';
+import { getBudgetDetails, type Budget } from '../lib/budget-api';
 import { createExpenseFormSchema } from '../lib/expense-form-schema';
 import { DatePickerField } from './date-picker-field';
 import { Button } from './ui/button';
@@ -14,9 +15,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Field } from './ui/field';
 import { Input } from './ui/input';
 import { Spinner } from './ui/spinner';
-
-const selectClassName =
-  'h-12 w-full rounded-xl border border-input bg-transparent px-4 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50';
+import { Select } from './ui/select';
 
 function createAddExpenseSchema(t: (text: string) => string) {
   return createExpenseFormSchema(t).extend({
@@ -42,10 +41,19 @@ type AddExpenseDialogProps = {
 export function AddExpenseDialog({ budgets }: AddExpenseDialogProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
+  const budgetDetailsQueries = useQueries({
+    queries: budgets.map((budget) => ({
+      queryKey: ['budget', budget.id],
+      queryFn: ({ signal }) => getBudgetDetails(budget.id, signal),
+    })),
+  });
+  const budgetsWithCategories = budgets.filter(
+    (_, index) => (budgetDetailsQueries[index].data?.categories.length ?? 0) > 0,
+  );
 
   return (
     <>
-      <Button onClick={() => setOpen(true)} disabled={budgets.length === 0}>
+      <Button onClick={() => setOpen(true)} disabled={budgetsWithCategories.length === 0}>
         <Plus />
         {t('Add expense')}
       </Button>
@@ -53,7 +61,7 @@ export function AddExpenseDialog({ budgets }: AddExpenseDialogProps) {
         <DialogContent>
           {/* The form unmounts together with the dialog content, so each opening starts empty. */}
           <AddExpenseForm
-            budgets={budgets}
+            budgets={budgetsWithCategories}
             onSaved={() => setOpen(false)}
             onCancel={() => setOpen(false)}
           />
@@ -88,6 +96,14 @@ function AddExpenseForm({ budgets, onSaved, onCancel }: AddExpenseFormProps) {
   const budgetDetailsQuery = useBudgetDetailsQuery(budgetId || undefined);
   const categories = budgetDetailsQuery.data?.categories ?? [];
 
+  useEffect(() => {
+    if (budgets.some((budget) => budget.id === budgetId)) return;
+    if (budgets.length === 0 && !budgetId) return;
+
+    form.setValue('budgetId', budgets[0]?.id ?? '');
+    form.setValue('categoryId', '');
+  }, [budgetId, budgets, form]);
+
   const onSubmit = form.handleSubmit((values) => {
     if (!selectedBudget) return;
     if (values.spentAt < selectedBudget.startDate || values.spentAt > selectedBudget.endDate) {
@@ -117,37 +133,49 @@ function AddExpenseForm({ budgets, onSaved, onCancel }: AddExpenseFormProps) {
           htmlFor="expense-budget"
           error={form.formState.errors.budgetId?.message}
         >
-          <select
-            id="expense-budget"
-            className={selectClassName}
-            {...form.register('budgetId', { onChange: () => form.setValue('categoryId', '') })}
-          >
-            <option value="">{t('Select a budget')}</option>
-            {budgets.map((budget) => (
-              <option key={budget.id} value={budget.id}>
-                {budget.name}
-              </option>
-            ))}
-          </select>
+          <Controller
+            control={form.control}
+            name="budgetId"
+            render={({ field }) => (
+              <Select
+                id="expense-budget"
+                name={field.name}
+                value={field.value}
+                onValueChange={(value) => {
+                  field.onChange(value);
+                  form.setValue('categoryId', '');
+                }}
+                onBlur={field.onBlur}
+                placeholder={t('Select a budget')}
+                options={budgets.map((budget) => ({ value: budget.id, label: budget.name }))}
+              />
+            )}
+          />
         </Field>
         <Field
           label={t('Category')}
           htmlFor="expense-category"
           error={form.formState.errors.categoryId?.message}
         >
-          <select
-            id="expense-category"
-            className={selectClassName}
-            disabled={!selectedBudget}
-            {...form.register('categoryId')}
-          >
-            <option value="">{t('Select a category')}</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-              </option>
-            ))}
-          </select>
+          <Controller
+            control={form.control}
+            name="categoryId"
+            render={({ field }) => (
+              <Select
+                id="expense-category"
+                name={field.name}
+                value={field.value}
+                onValueChange={field.onChange}
+                onBlur={field.onBlur}
+                disabled={!selectedBudget || categories.length === 0}
+                placeholder={t('Select a category')}
+                options={categories.map((category) => ({
+                  value: category.id,
+                  label: category.name,
+                }))}
+              />
+            )}
+          />
         </Field>
         <Field
           label={`${t('Amount')}${selectedBudget ? ` (${selectedBudget.currency})` : ''}`}

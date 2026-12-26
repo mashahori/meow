@@ -1,4 +1,4 @@
-import { Archive, CalendarDays, CircleCheck, Copy, Ellipsis, Pencil, Trash2 } from 'lucide-react';
+import { Archive, CalendarDays, CircleCheck, Copy, Ellipsis, Pencil, Trash2, WalletCards } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu } from '@base-ui/react/menu';
@@ -131,6 +131,9 @@ export function BudgetCard({ budget }: { budget: Budget }) {
         className="flex min-h-0 flex-1 flex-col justify-between rounded-md pr-1 focus-visible:outline-none"
       >
         <div className="flex items-start gap-3 pr-8">
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-primary">
+            <WalletCards size={20} aria-hidden="true" />
+          </span>
           <div className="min-w-0 flex-1">
             <h2 className="break-words font-display text-xl font-semibold text-foreground">
               {budget.name}
@@ -222,12 +225,12 @@ export function BudgetsPage() {
       <div className="flex flex-wrap items-start justify-between gap-5">
         <div className="flex items-start gap-4">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-              {t('Planning')}
-            </p>
-            <h1 className="mt-1 font-display text-3xl font-semibold tracking-[-0.04em] text-foreground">
+            <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] text-foreground">
               {t('Budgets')}
             </h1>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {t('Plan and control your expenses.')}
+            </p>
           </div>
         </div>
         <CreateBudgetDialog />

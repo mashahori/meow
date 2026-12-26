@@ -216,31 +216,37 @@ export function StatisticsPage() {
             <h2 className="font-display text-lg font-semibold text-foreground">
               {t('Share of expenses')}
             </h2>
-            <div className="relative mt-4 h-56">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={groupChartData}
-                    dataKey="value"
-                    nameKey="name"
-                    innerRadius="62%"
-                    outerRadius="90%"
-                    paddingAngle={1}
-                    stroke="#ffffff"
-                    isAnimationActive={false}
-                  >
-                    {groupChartData.map((group) => (
-                      <Cell key={group.key} fill={group.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip formatter={(value) => formatMoney(Number(value), currency, locale)} />
-                </PieChart>
-              </ResponsiveContainer>
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-display text-lg font-semibold text-foreground">
-                  {formatMoney(stats.summary.totalAmount, currency, locale)}
-                </span>
-                <span className="text-xs text-primary">{t('total')}</span>
+            <div className="relative mt-4 h-72">
+              <div className="relative h-56">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={groupChartData}
+                      dataKey="value"
+                      nameKey="name"
+                      innerRadius="62%"
+                      outerRadius="90%"
+                      paddingAngle={1}
+                      stroke="#ffffff"
+                      isAnimationActive={false}
+                    >
+                      {groupChartData.map((group) => (
+                        <Cell key={group.key} fill={group.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      position={{ x: 0, y: 228 }}
+                      contentStyle={{ backgroundColor: '#fff', zIndex: 1000 }}
+                      formatter={(value) => formatMoney(Number(value), currency, locale)}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                  <span className="font-display text-lg font-semibold text-foreground">
+                    {formatMoney(stats.summary.totalAmount, currency, locale)}
+                  </span>
+                  <span className="text-xs text-primary">{t('total')}</span>
+                </div>
               </div>
             </div>
             <ul className="mt-4 space-y-2">
@@ -434,10 +440,7 @@ export function StatisticsPage() {
     <section className="mx-auto max-w-5xl">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-            {t('Planning')}
-          </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold tracking-[-0.04em] text-foreground">
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] text-foreground">
             {t('Statistics')}
           </h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">

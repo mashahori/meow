@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Coins, Tag } from 'lucide-react';
 import { useEffect } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import type { BudgetCategory } from '../lib/budget-api';
 import { getCategoryGroupName } from '../lib/category-groups';
@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Field } from './ui/field';
 import { Input } from './ui/input';
 import { Spinner } from './ui/spinner';
+import { Select } from './ui/select';
 import { useTranslation } from '../contexts/language-context';
 
 function createCategoryFormSchema(t: (text: string) => string) {
@@ -118,18 +119,27 @@ export function CategoryFormDialog({
             </div>
           </Field>
           <Field label={t('Group')} htmlFor="category-group">
-            <select
-              id="category-group"
-              className="h-12 w-full rounded-xl border border-input bg-transparent px-4 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-              {...form.register('groupSlug')}
-            >
-              <option value="">{t('No group')}</option>
-              {groupSlugs.map((slug) => (
-                <option key={slug} value={slug}>
-                  {t(getCategoryGroupName(slug))}
-                </option>
-              ))}
-            </select>
+            <Controller
+              control={form.control}
+              name="groupSlug"
+              render={({ field }) => (
+                <Select
+                  id="category-group"
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onBlur={field.onBlur}
+                  placeholder={t('No group')}
+                  options={[
+                    { value: '', label: t('No group') },
+                    ...groupSlugs.map((slug) => ({
+                      value: slug,
+                      label: t(getCategoryGroupName(slug)),
+                    })),
+                  ]}
+                />
+              )}
+            />
           </Field>
           <Field
             label={`${t('Planned amount')} (${currency})`}

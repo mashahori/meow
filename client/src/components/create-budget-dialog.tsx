@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Field } from './ui/field';
 import { Input } from './ui/input';
 import { Spinner } from './ui/spinner';
+import { Select } from './ui/select';
 import { useTranslation } from '../contexts/language-context';
 
 function createBudgetFormSchema(t: (text: string) => string) {
@@ -161,7 +162,7 @@ export function BudgetFormDialog({
               </div>
             </Field>
 
-            <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-2 gap-5">
               <Controller
                 control={form.control}
                 name="startDate"
@@ -190,7 +191,7 @@ export function BudgetFormDialog({
               />
             </div>
 
-            <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-[1fr_0.8fr]">
+            <div className="grid min-w-0 grid-cols-2 gap-5">
               <Field
                 label={t('Starting amount')}
                 htmlFor="budget-amount"
@@ -210,16 +211,25 @@ export function BudgetFormDialog({
                 </div>
               </Field>
               <Field label={t('Currency')} htmlFor="budget-currency">
-                <select
-                  id="budget-currency"
-                  className="h-12 w-full rounded-xl border border-input bg-transparent px-4 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                  {...form.register('currency')}
-                >
-                  <option value="RUB">RUB — {t('Ruble')}</option>
-                  <option value="USD">USD — {t('US Dollar')}</option>
-                  <option value="EUR">EUR — {t('Euro')}</option>
-                  <option value="KZT">KZT — {t('Kazakhstani tenge')}</option>
-                </select>
+                <Controller
+                  control={form.control}
+                  name="currency"
+                  render={({ field }) => (
+                    <Select
+                      id="budget-currency"
+                      name={field.name}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      onBlur={field.onBlur}
+                      options={[
+                        { value: 'RUB', label: 'RUB' },
+                        { value: 'USD', label: 'USD' },
+                        { value: 'EUR', label: 'EUR' },
+                        { value: 'KZT', label: 'KZT' },
+                      ]}
+                    />
+                  )}
+                />
               </Field>
             </div>
 

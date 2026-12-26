@@ -12,10 +12,7 @@ export function ArchivedBudgetsPage() {
   return (
     <section className="mx-auto max-w-5xl">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
-          {t('Planning')}
-        </p>
-        <h1 className="mt-1 font-display text-3xl font-semibold tracking-[-0.04em] text-foreground">
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.04em] text-foreground">
           {t('Budget archive')}
         </h1>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
