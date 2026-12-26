@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Field } from './ui/field';
 import { Input } from './ui/input';
 import { Spinner } from './ui/spinner';
+import { Select } from './ui/select';
 import { useTranslation } from '../contexts/language-context';
 
 type ExpenseFormValues = z.infer<ReturnType<typeof createExpenseFormSchema>>;
@@ -118,17 +119,23 @@ export function ExpenseFormDialog({
               htmlFor="expense-category"
               error={form.formState.errors.categoryId?.message}
             >
-              <select
-                id="expense-category"
-                className="h-12 w-full rounded-xl border border-input bg-transparent px-4 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                {...form.register('categoryId')}
-              >
-                {categories.map((category) => (
-                  <option key={category.id} value={category.id}>
-                    {category.name}
-                  </option>
-                ))}
-              </select>
+              <Controller
+                control={form.control}
+                name="categoryId"
+                render={({ field }) => (
+                  <Select
+                    id="expense-category"
+                    name={field.name}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    onBlur={field.onBlur}
+                    options={categories.map((category) => ({
+                      value: category.id,
+                      label: category.name,
+                    }))}
+                  />
+                )}
+              />
             </Field>
           ) : null}
           <Field

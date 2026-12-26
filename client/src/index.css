@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@import "@fontsource-variable/nunito-sans";
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: var(--font-sans);
+  --font-sans: "Nunito Sans Variable", "Nunito Sans", sans-serif;
+  --font-display: "Nunito Sans Variable", "Nunito Sans", sans-serif;
 }
 
 @theme inline {

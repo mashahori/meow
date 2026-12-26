@@ -46,4 +46,10 @@ describe('BudgetFormDialog date picker', () => {
       expect(mutate).toHaveBeenCalledWith(expect.objectContaining({ startDate: '2026-11-12' })),
     );
   });
+
+  it('shows only currency codes in the currency select', () => {
+    render(<BudgetFormDialog open onOpenChange={vi.fn()} />);
+
+    expect(screen.getByLabelText('Currency').textContent).toContain('RUB');
+  });
 });

@@ -1,6 +1,6 @@
 import { Archive, ChartNoAxesColumn, Layers3, LayoutDashboard, LogOut, WalletCards } from 'lucide-react';
 import { useState } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/use-auth';
 import { useTranslation } from '../contexts/language-context';
 import { LanguageSwitcher } from './language-switcher';
@@ -45,11 +45,18 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="offcanvas">
       <SidebarHeader className="h-16 justify-center border-b border-sidebar-border px-5">
-        <div className="flex items-center gap-3">
-          <span className="grid size-9 place-items-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground">
+        <Link
+          to="/dashboard"
+          className="flex items-center gap-3"
+          onClick={() => {
+            if (isMobile) setOpenMobile(false);
+          }}
+        >
+          <span className="grid size-9 place-items-center rounded-[50%] bg-[#3a3d42] text-sidebar-primary-foreground">
             <Layers3 size={19} />
           </span>
-        </div>
+          <span className="font-display font-bold text-sidebar-foreground">Meow budget</span>
+        </Link>
       </SidebarHeader>
 
       <SidebarContent className="px-3 py-4">

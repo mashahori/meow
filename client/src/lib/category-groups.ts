@@ -23,6 +23,7 @@ const categoryGroupNames: Record<string, string> = {
   savings: 'Savings',
   subscriptions: 'Subscriptions',
   hobbies: 'Hobbies',
+  marketplaces: 'Marketplaces',
 };
 
 // A group added on the server before the client knows its name is shown by its slug.
