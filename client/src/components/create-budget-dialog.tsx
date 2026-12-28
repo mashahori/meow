@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowRight, Coins, WalletCards } from 'lucide-react';
+import { Coins, WalletCards } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -261,7 +261,6 @@ export function BudgetFormDialog({
                 ) : (
                   <>
                     {t(budget ? 'Save changes' : 'Create budget')}
-                    <ArrowRight />
                   </>
                 )}
               </Button>

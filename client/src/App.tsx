@@ -13,7 +13,7 @@ function App() {
         <AuthProvider>
           <Snowfall
             color="#eee"
-            snowflakeCount={200}
+            snowflakeCount={50}
             style={{ position: 'fixed', zIndex: 50, pointerEvents: 'none' }}
           />
           <RouterProvider router={router} />

@@ -1,6 +1,5 @@
 import {
   ArrowLeft,
-  CircleDollarSign,
   Ellipsis,
   Pencil,
   Plus,
@@ -11,6 +10,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Menu } from '@base-ui/react/menu';
 import { CategoryFormDialog } from '../components/category-form-dialog';
+import { CategoryGroupIcon } from '../components/category-group-icon';
 import { ExpenseFormDialog } from '../components/expense-form-dialog';
 import { Button } from '../components/ui/button';
 import {
@@ -112,7 +112,7 @@ export function CategoryDetailsPage() {
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-4">
             <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-muted text-primary">
-              <CircleDollarSign size={22} />
+              <CategoryGroupIcon groupSlug={category.groupSlug} size={22} />
             </span>
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">
@@ -236,9 +236,13 @@ export function CategoryDetailsPage() {
                 key={expense.id}
                 className="flex items-center justify-between gap-3 p-5"
               >
-                <div className="flex min-w-0 items-center gap-3">
+                <div className="flex min-w-0 items-start gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
-                    <ReceiptText className="size-5" />
+                    <CategoryGroupIcon
+                      groupSlug={category.groupSlug}
+                      fallback={ReceiptText}
+                      className="size-5"
+                    />
                   </span>
                   <div className="min-w-0">
                     <p className="truncate font-medium text-foreground">

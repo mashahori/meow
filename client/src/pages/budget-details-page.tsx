@@ -14,6 +14,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Menu } from '@base-ui/react/menu';
 import { CategoryFormDialog } from '../components/category-form-dialog';
+import { CategoryGroupIcon } from '../components/category-group-icon';
 import { BudgetFormDialog } from '../components/create-budget-dialog';
 import { Button } from '../components/ui/button';
 import {
@@ -324,9 +325,9 @@ export function BudgetDetailsPage() {
                       className="flex flex-1 flex-wrap items-center justify-between gap-4 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       aria-label={`${t('Open expenses')} ${category.name}`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-start gap-3">
                         <span className="grid size-10 place-items-center rounded-xl bg-muted text-muted-foreground">
-                          <CircleDollarSign className="size-5" />
+                          <CategoryGroupIcon groupSlug={category.groupSlug} className="size-5" />
                         </span>
                         <div>
                           <h3 className="font-semibold text-foreground group-hover:text-primary">

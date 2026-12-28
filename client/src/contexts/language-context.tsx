@@ -16,7 +16,6 @@ const russianTranslations: Record<string, string> = {
   'Hide password': 'Скрыть пароль',
   'Show password': 'Показать пароль',
   'Forgot password?': 'Забыли пароль?',
-  'By creating an account, you agree to our Terms and Privacy Policy.': 'Создавая аккаунт, вы принимаете условия использования и политику конфиденциальности.',
   'Signing in…': 'Входим…',
   'Sign in': 'Войти',
   'Creating account…': 'Создаём аккаунт…',
