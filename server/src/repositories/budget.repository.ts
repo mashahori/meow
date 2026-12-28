@@ -89,6 +89,7 @@ export async function findActiveBudget(userId: string): Promise<BudgetRow | null
   return result.rows[0] ?? null;
 }
 
+// Categories follow the group dictionary order; uncategorized ones go last, then sorted by name within a group.
 export async function listBudgetCategories(budgetId: string): Promise<CategorySummaryRow[]> {
   const result = await pool.query(
     `SELECT
@@ -98,10 +99,11 @@ export async function listBudgetCategories(budgetId: string): Promise<CategorySu
        c.planned_amount::text AS "plannedAmount",
        COALESCE(SUM(e.amount), 0)::numeric(12,0)::text AS "spentAmount"
      FROM categories c
+     LEFT JOIN category_groups g ON g.slug = c.group_slug
      LEFT JOIN expenses e ON e.category_id = c.id
      WHERE c.budget_id = $1
-     GROUP BY c.id
-     ORDER BY c.name`,
+     GROUP BY c.id, g.sort_order
+     ORDER BY g.sort_order ASC NULLS LAST, c.name`,
     [budgetId],
   );
   return result.rows;
