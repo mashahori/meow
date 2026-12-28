@@ -7,6 +7,7 @@ import {
   deleteBudget,
   insertBudget,
   isBudgetOwnedByUser,
+  listBudgetCategories,
   listBudgets,
   setActiveBudget,
   unarchiveBudget,
@@ -193,6 +194,23 @@ describe("listBudgets", () => {
 
     const [sql] = query.mock.calls[0];
     expect(sql).toMatch(/ORDER BY\s+EXISTS \(SELECT 1 FROM active_budgets ab[^)]*\) DESC,\s+b\.start_date DESC/);
+  });
+});
+
+describe("listBudgetCategories", () => {
+  beforeEach(() => {
+    query.mockReset();
+  });
+
+  it("orders categories by group sort order with uncategorized last, then by name", async () => {
+    query.mockResolvedValue({ rows: [] });
+
+    await listBudgetCategories("budget-1");
+
+    const [sql, params] = query.mock.calls[0];
+    expect(sql).toMatch(/LEFT JOIN category_groups g ON g\.slug = c\.group_slug/);
+    expect(sql).toMatch(/ORDER BY g\.sort_order ASC NULLS LAST, c\.name$/);
+    expect(params).toEqual(["budget-1"]);
   });
 });
 
