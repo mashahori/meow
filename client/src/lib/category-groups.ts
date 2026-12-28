@@ -1,3 +1,31 @@
+import {
+  Baby,
+  Car,
+  Coffee,
+  Dumbbell,
+  Gamepad2,
+  Gift,
+  GraduationCap,
+  HandCoins,
+  HeartPulse,
+  House,
+  HousePlus,
+  Palette,
+  PawPrint,
+  PiggyBank,
+  Plane,
+  Receipt,
+  RefreshCw,
+  Shirt,
+  ShoppingBag,
+  Smartphone,
+  Sofa,
+  Sparkles,
+  Utensils,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
+
 // English names double as translation keys; see language-context.tsx.
 const categoryGroupNames: Record<string, string> = {
   food: 'Food',
@@ -30,3 +58,30 @@ const categoryGroupNames: Record<string, string> = {
 export function getCategoryGroupName(slug: string): string {
   return categoryGroupNames[slug] ?? slug;
 }
+
+export const categoryGroupIcons: Record<string, LucideIcon> = {
+  food: Utensils,
+  'eating-out': Coffee,
+  rent: House,
+  mortgage: HousePlus,
+  utilities: Zap,
+  communication: Smartphone,
+  home: Sofa,
+  transport: Car,
+  health: HeartPulse,
+  clothing: Shirt,
+  beauty: Sparkles,
+  children: Baby,
+  pets: PawPrint,
+  education: GraduationCap,
+  sport: Dumbbell,
+  entertainment: Gamepad2,
+  travel: Plane,
+  gifts: Gift,
+  loan: HandCoins,
+  taxes: Receipt,
+  savings: PiggyBank,
+  subscriptions: RefreshCw,
+  hobbies: Palette,
+  marketplaces: ShoppingBag,
+};

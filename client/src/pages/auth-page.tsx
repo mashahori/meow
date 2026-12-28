@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react'
+import { Eye, EyeOff, LockKeyhole, Mail } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
@@ -131,15 +131,11 @@ export function AuthPage({ mode }: AuthPageProps) {
                   <Link className="text-sm font-semibold text-primary hover:text-foreground" to="/forgot-password">{t('Forgot password?')}</Link>
                 </div>
               )}
-              {!isLogin ? (
-                <p className="text-xs leading-5 text-muted-foreground">{t('By creating an account, you agree to our Terms and Privacy Policy.')}</p>
-              ) : null}
               {submitError ? <p role="alert" className="text-sm font-medium text-destructive">{submitError}</p> : null}
               <Button className="w-full gap-2" type="submit" disabled={isLogin ? loginForm.formState.isSubmitting : registerForm.formState.isSubmitting}>
                 {isLogin
                   ? loginForm.formState.isSubmitting ? t('Signing in…') : t('Sign in')
                   : registerForm.formState.isSubmitting ? t('Creating account…') : t('Create account')}
-                <ArrowRight size={17} />
               </Button>
             </form>
 

@@ -1,6 +1,7 @@
 import { useQueries } from '@tanstack/react-query';
 import { ReceiptText } from 'lucide-react';
 import { AddExpenseDialog } from '../components/add-expense-dialog';
+import { CategoryGroupIcon } from '../components/category-group-icon';
 import { CreateBudgetDialog } from '../components/create-budget-dialog';
 import { Spinner } from '../components/ui/spinner';
 import { useTranslation } from '../contexts/language-context';
@@ -97,9 +98,11 @@ function RecentExpensesWidget({ budgets, activeBudgets }: RecentExpensesWidgetPr
 
   const budgetsById = new Map(budgets.map((budget) => [budget.id, budget]));
   const categoryNames = new Map<string, string>();
+  const categoryGroupSlugs = new Map<string, string | null>();
   for (const query of budgetDetailsQueries) {
     for (const category of query.data?.categories ?? []) {
       categoryNames.set(category.id, category.name);
+      categoryGroupSlugs.set(category.id, category.groupSlug);
     }
   }
 
@@ -170,9 +173,13 @@ function RecentExpensesWidget({ budgets, activeBudgets }: RecentExpensesWidgetPr
                 key={expense.id}
                 className="flex items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4"
               >
-                <div className="flex min-w-0 items-center gap-3">
+                <div className="flex min-w-0 items-start gap-3">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-muted-foreground">
-                    <ReceiptText className="size-5" />
+                    <CategoryGroupIcon
+                      groupSlug={categoryGroupSlugs.get(expense.categoryId) ?? null}
+                      fallback={ReceiptText}
+                      className="size-5"
+                    />
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-foreground">
