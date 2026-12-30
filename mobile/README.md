@@ -18,7 +18,10 @@ same API and accounts.
    npm start
    ```
 
-4. Scan the QR code with the camera (iOS) or with Expo Go (Android).
+4. On an iPhone, sign in to the same free [Expo account](https://expo.dev/signup) on both devices:
+   run `npx expo login` on the computer and tap the account icon in Expo Go. Expo Go does not open
+   the project otherwise.
+5. Scan the QR code with the camera (iOS) or with Expo Go (Android).
 
 ### API address
 

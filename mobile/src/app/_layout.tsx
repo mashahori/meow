@@ -8,7 +8,6 @@ import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { AppState, Platform, StyleSheet, View } from 'react-native';
-import { Snowfall } from '@/components/snowfall';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/card';
 import { AuthProvider } from '@/contexts/auth-context';
@@ -45,7 +44,6 @@ export default function RootLayout() {
         <AuthProvider>
           <StatusBar style="dark" />
           <RootNavigator />
-          <Snowfall />
         </AuthProvider>
       </LanguageProvider>
     </QueryClientProvider>
