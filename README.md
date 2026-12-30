@@ -32,6 +32,7 @@ an authenticated REST API backed by PostgreSQL.
 | Area | Technologies |
 | --- | --- |
 | Client | React 19, TypeScript, Vite, React Router, TanStack Query, React Hook Form, Zod, Tailwind CSS, shadcn/ui, Recharts |
+| Mobile | React Native, Expo, Expo Router, TanStack Query, React Hook Form, Zod |
 | Server | Node.js, Express 5, TypeScript, nodemailer, express-rate-limit |
 | Database | PostgreSQL (`pg`) |
 | Authentication | express-session, connect-pg-simple (PostgreSQL session store), bcryptjs |
@@ -118,6 +119,18 @@ npm run dev
 Open the URL printed by Vite (by default, `http://localhost:5173`). During local
 development, Vite proxies API requests to the server on port `3000`.
 
+### 4. Start the mobile app (optional)
+
+The iOS and Android app lives in [`mobile`](mobile/README.md):
+
+```powershell
+cd mobile
+npm install
+npm start
+```
+
+Scan the QR code with Expo Go on a phone connected to the same network.
+
 ## 🧪 Quality checks
 
 Run these commands from the relevant directory.
@@ -183,6 +196,7 @@ client/                    React client (Vite)
   src/hooks/               Data-fetching and authentication hooks
   src/lib/                 API clients, formatting helpers, utilities
   src/pages/               Application pages
+mobile/                    React Native app (Expo)
 server/                    Express API
   docs/                    API and data model documentation
   src/config/              Session configuration
